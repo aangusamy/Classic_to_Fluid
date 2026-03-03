@@ -1,0 +1,431 @@
+{
+  "generated_at": "2026-03-03 14:50:46",
+  "component": "USERMAINT",
+  "overall": {
+    "score": 197.0,
+    "level": 4,
+    "label": "Critical"
+  },
+  "factors": [
+    {
+      "name": "Field Count",
+      "count": 116,
+      "weight": 0.5,
+      "score": 58.0,
+      "details": "116 fields across all pages"
+    },
+    {
+      "name": "Scroll Depth",
+      "count": 2,
+      "weight": 5.0,
+      "score": 10.0,
+      "details": "Max scroll level: 2"
+    },
+    {
+      "name": "Grid Count",
+      "count": 4,
+      "weight": 3.0,
+      "score": 12.0,
+      "details": "4 grid controls"
+    },
+    {
+      "name": "SubPage Count",
+      "count": 7,
+      "weight": 2.0,
+      "score": 14.0,
+      "details": "7 subpage references"
+    },
+    {
+      "name": "PeopleCode UI References",
+      "count": 36,
+      "weight": 2.0,
+      "score": 72.0,
+      "details": "36 UI-specific PeopleCode patterns"
+    },
+    {
+      "name": "Classic-Only Constructs",
+      "count": 5,
+      "weight": 5.0,
+      "score": 25.0,
+      "details": "5 deprecated/Classic-only functions"
+    },
+    {
+      "name": "Dynamic Views",
+      "count": 1,
+      "weight": 4.0,
+      "score": 4.0,
+      "details": "1 dynamic view records"
+    },
+    {
+      "name": "Page Count (>5)",
+      "count": 2,
+      "weight": 1.0,
+      "score": 2.0,
+      "details": "7 pages (2 above threshold)"
+    }
+  ],
+  "page_scores": {
+    "USER_GENERAL": 19.0,
+    "PSOPRALIAS": 13.5,
+    "USER_ROLES": 20.0,
+    "USER_WORKFLOW": 10.5,
+    "USER_AUDIT": 4.0,
+    "USER_OTHER": 7.5,
+    "USER_QUERY": 15.0
+  },
+  "recommendations": [
+    "CRITICAL: 5 deprecated PeopleCode functions (Gray/Hide/ScrollSelect etc.) must be refactored before Fluid conversion.",
+    "Scroll depth of 2 requires careful Fluid scroll container nesting. Consider flattening deep scroll hierarchies.",
+    "4 grids detected. Test responsive grid behavior on mobile/tablet form factors.",
+    "7 subpage(s) referenced. Verify all subpages are also converted to Fluid.",
+    "1 dynamic view record(s) found. Dynamic views may behave differently with Fluid data fetching.",
+    "Heavy PeopleCode UI manipulation detected. Consider a phased migration approach.",
+    "HIGH RISK: Consider redesigning this component rather than direct conversion. The complexity level suggests significant manual effort will be required."
+  ],
+  "manual_review_areas": [
+    "PeopleCode: Page.USER_GENERAL.Activate (Risk: MEDIUM, Score: 12)",
+    "PeopleCode: Page.USER_ROLES.Activate (Risk: MEDIUM, Score: 12)",
+    "PeopleCode: Component.USERMAINT.GBL.PostBuild (Risk: HIGH, Score: 53)",
+    "PeopleCode: Component.USERMAINT.GBL.SavePostChange (Risk: HIGH, Score: 48)",
+    "PeopleCode: Component.USERMAINT.GBL.SavePreChange (Risk: HIGH, Score: 17)",
+    "PeopleCode: Component.USERMAINT.GBL.PSOPRDEFN.SaveEdit (Risk: HIGH, Score: 69)",
+    "Grid on page PSOPRALIAS: record=PSOPRALIASFIELD, 7 columns",
+    "Grid on page USER_ROLES: record=PSROLEUSER_VW, 5 columns",
+    "Grid on page USER_ROLES: record=RUN_CNTLLDAP, 4 columns",
+    "Grid on page USER_OTHER: record=PSCLASSDEFN, 2 columns"
+  ],
+  "redesign_candidates": [],
+  "peoplecode_analysis": [
+    {
+      "attachment": "Page.USER_GENERAL.Activate",
+      "event": "Activate",
+      "risk": "MEDIUM",
+      "score": 12,
+      "source_lines": 25,
+      "has_source": true,
+      "findings": [
+        {
+          "pattern": ".Visible",
+          "risk": "LOW",
+          "count": 2,
+          "description": "Field visibility toggle",
+          "suggestion": "Compatible with Fluid - no change needed"
+        },
+        {
+          "pattern": ".Enabled",
+          "risk": "LOW",
+          "count": 5,
+          "description": "Field enable/disable",
+          "suggestion": "Compatible with Fluid - no change needed"
+        },
+        {
+          "pattern": "SQLExec",
+          "risk": "LOW",
+          "count": 1,
+          "description": "Direct SQL execution",
+          "suggestion": "No Fluid impact - review for performance only"
+        },
+        {
+          "pattern": "%Page",
+          "risk": "LOW",
+          "count": 1,
+          "description": "Page system variable",
+          "suggestion": "Compatible with Fluid"
+        },
+        {
+          "pattern": "SetCursorPos",
+          "risk": "MEDIUM",
+          "count": 1,
+          "description": "Cursor positioning API",
+          "suggestion": "Review for Fluid - may behave differently on mobile"
+        }
+      ]
+    },
+    {
+      "attachment": "Page.USER_ROLES.Activate",
+      "event": "Activate",
+      "risk": "MEDIUM",
+      "score": 12,
+      "source_lines": 13,
+      "has_source": true,
+      "findings": [
+        {
+          "pattern": ".Visible",
+          "risk": "LOW",
+          "count": 1,
+          "description": "Field visibility toggle",
+          "suggestion": "Compatible with Fluid - no change needed"
+        },
+        {
+          "pattern": "%Component",
+          "risk": "LOW",
+          "count": 1,
+          "description": "Component system variable",
+          "suggestion": "Compatible with Fluid"
+        },
+        {
+          "pattern": "Component.xxx",
+          "risk": "LOW",
+          "count": 1,
+          "description": "Component reference",
+          "suggestion": "Generally compatible with Fluid"
+        },
+        {
+          "pattern": "GetGrid",
+          "risk": "MEDIUM",
+          "count": 1,
+          "description": "Grid API access",
+          "suggestion": "Verify Fluid grid compatibility - check responsive behavior"
+        },
+        {
+          "pattern": "GetColumn",
+          "risk": "MEDIUM",
+          "count": 1,
+          "description": "Grid column access",
+          "suggestion": "Verify in Fluid grid context"
+        },
+        {
+          "pattern": "Panel.xxx",
+          "risk": "MEDIUM",
+          "count": 1,
+          "description": "Classic Panel reference",
+          "suggestion": "Review for Fluid page naming"
+        }
+      ]
+    },
+    {
+      "attachment": "Component.USERMAINT.GBL.PostBuild",
+      "event": "PostBuild",
+      "risk": "HIGH",
+      "score": 53,
+      "source_lines": 39,
+      "has_source": true,
+      "findings": [
+        {
+          "pattern": "SQLExec",
+          "risk": "LOW",
+          "count": 1,
+          "description": "Direct SQL execution",
+          "suggestion": "No Fluid impact - review for performance only"
+        },
+        {
+          "pattern": "%Page",
+          "risk": "LOW",
+          "count": 1,
+          "description": "Page system variable",
+          "suggestion": "Compatible with Fluid"
+        },
+        {
+          "pattern": "SetCursorPos",
+          "risk": "MEDIUM",
+          "count": 1,
+          "description": "Cursor positioning API",
+          "suggestion": "Review for Fluid - may behave differently on mobile"
+        },
+        {
+          "pattern": "GetRowset",
+          "risk": "MEDIUM",
+          "count": 1,
+          "description": "Rowset access",
+          "suggestion": "Compatible but review scroll context"
+        },
+        {
+          "pattern": "Hide()",
+          "risk": "HIGH",
+          "count": 6,
+          "description": "Deprecated Hide() function",
+          "suggestion": "Replace with RECORD.FIELD.Visible = False"
+        },
+        {
+          "pattern": "Unhide()",
+          "risk": "HIGH",
+          "count": 3,
+          "description": "Deprecated Unhide() function",
+          "suggestion": "Replace with RECORD.FIELD.Visible = True"
+        }
+      ]
+    },
+    {
+      "attachment": "Component.USERMAINT.GBL.SavePostChange",
+      "event": "SavePostChange",
+      "risk": "HIGH",
+      "score": 48,
+      "source_lines": 130,
+      "has_source": true,
+      "findings": [
+        {
+          "pattern": "SQLExec",
+          "risk": "LOW",
+          "count": 7,
+          "description": "Direct SQL execution",
+          "suggestion": "No Fluid impact - review for performance only"
+        },
+        {
+          "pattern": "%Page",
+          "risk": "LOW",
+          "count": 1,
+          "description": "Page system variable",
+          "suggestion": "Compatible with Fluid"
+        },
+        {
+          "pattern": "%Component",
+          "risk": "LOW",
+          "count": 2,
+          "description": "Component system variable",
+          "suggestion": "Compatible with Fluid"
+        },
+        {
+          "pattern": "SetCursorPos",
+          "risk": "MEDIUM",
+          "count": 1,
+          "description": "Cursor positioning API",
+          "suggestion": "Review for Fluid - may behave differently on mobile"
+        },
+        {
+          "pattern": "GetRowset",
+          "risk": "MEDIUM",
+          "count": 5,
+          "description": "Rowset access",
+          "suggestion": "Compatible but review scroll context"
+        },
+        {
+          "pattern": "Hide()",
+          "risk": "HIGH",
+          "count": 3,
+          "description": "Deprecated Hide() function",
+          "suggestion": "Replace with RECORD.FIELD.Visible = False"
+        },
+        {
+          "pattern": "Unhide()",
+          "risk": "HIGH",
+          "count": 1,
+          "description": "Deprecated Unhide() function",
+          "suggestion": "Replace with RECORD.FIELD.Visible = True"
+        }
+      ]
+    },
+    {
+      "attachment": "Component.USERMAINT.GBL.SavePreChange",
+      "event": "SavePreChange",
+      "risk": "HIGH",
+      "score": 17,
+      "source_lines": 187,
+      "has_source": true,
+      "findings": [
+        {
+          "pattern": "SQLExec",
+          "risk": "LOW",
+          "count": 2,
+          "description": "Direct SQL execution",
+          "suggestion": "No Fluid impact - review for performance only"
+        },
+        {
+          "pattern": "GetField",
+          "risk": "MEDIUM",
+          "count": 1,
+          "description": "Field object access",
+          "suggestion": "Review field references for Fluid page structure"
+        },
+        {
+          "pattern": "GetRecord",
+          "risk": "MEDIUM",
+          "count": 1,
+          "description": "Record object access",
+          "suggestion": "Generally compatible - review context"
+        },
+        {
+          "pattern": "GetRowset",
+          "risk": "MEDIUM",
+          "count": 3,
+          "description": "Rowset access",
+          "suggestion": "Compatible but review scroll context"
+        }
+      ]
+    },
+    {
+      "attachment": "Component.USERMAINT.GBL.PSOPRDEFN.SaveEdit",
+      "event": "SaveEdit",
+      "risk": "HIGH",
+      "score": 69,
+      "source_lines": 202,
+      "has_source": true,
+      "findings": [
+        {
+          "pattern": "SQLExec",
+          "risk": "LOW",
+          "count": 3,
+          "description": "Direct SQL execution",
+          "suggestion": "No Fluid impact - review for performance only"
+        },
+        {
+          "pattern": "SetCursorPos",
+          "risk": "MEDIUM",
+          "count": 1,
+          "description": "Cursor positioning API",
+          "suggestion": "Review for Fluid - may behave differently on mobile"
+        },
+        {
+          "pattern": "Panel.xxx",
+          "risk": "MEDIUM",
+          "count": 3,
+          "description": "Classic Panel reference",
+          "suggestion": "Review for Fluid page naming"
+        },
+        {
+          "pattern": "GetField",
+          "risk": "MEDIUM",
+          "count": 6,
+          "description": "Field object access",
+          "suggestion": "Review field references for Fluid page structure"
+        },
+        {
+          "pattern": "GetRecord",
+          "risk": "MEDIUM",
+          "count": 5,
+          "description": "Record object access",
+          "suggestion": "Generally compatible - review context"
+        },
+        {
+          "pattern": "GetRowset",
+          "risk": "MEDIUM",
+          "count": 6,
+          "description": "Rowset access",
+          "suggestion": "Compatible but review scroll context"
+        },
+        {
+          "pattern": "DoModal",
+          "risk": "MEDIUM",
+          "count": 1,
+          "description": "Modal dialog",
+          "suggestion": "Review for Fluid modal/overlay behavior"
+        }
+      ]
+    },
+    {
+      "attachment": "Component.USERMAINT.GBL.PSROLEUSER_VW.RowInit",
+      "event": "RowInit",
+      "risk": "LOW",
+      "score": 5,
+      "source_lines": 6,
+      "has_source": true,
+      "findings": [
+        {
+          "pattern": "Gray()",
+          "risk": "HIGH",
+          "count": 1,
+          "description": "Deprecated Gray() function",
+          "suggestion": "Replace with RECORD.FIELD.Enabled = False"
+        }
+      ]
+    },
+    {
+      "attachment": "Component.USERMAINT.GBL.PSOPRDEFN_DVW.OPRDEFNDESC.FieldDefault",
+      "event": "FieldDefault",
+      "risk": "NONE",
+      "score": 0,
+      "source_lines": 3,
+      "has_source": true,
+      "findings": []
+    }
+  ]
+}

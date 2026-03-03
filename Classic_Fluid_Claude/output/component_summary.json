@@ -1,0 +1,326 @@
+{
+  "generated_at": "2026-03-03 14:50:46",
+  "component": {
+    "name": "USERMAINT",
+    "market": "GBL",
+    "description": "User Profile Maintenance",
+    "search_record": "PSOPRDEFN_SRCH",
+    "add_search_record": "PSOPRDEFN_SRCH",
+    "fluid_mode": false,
+    "page_count": 7
+  },
+  "metrics": {
+    "total_fields": 116,
+    "max_scroll_level": 2,
+    "total_records": 19,
+    "total_grids": 4,
+    "total_subpages": 7,
+    "total_group_boxes": 11,
+    "peoplecode_programs": 8
+  },
+  "complexity": {
+    "level": 4,
+    "label": "Critical",
+    "score": 197.0
+  },
+  "scroll_levels": [
+    0,
+    1,
+    2
+  ],
+  "records": [
+    "DERIVED",
+    "DERIVED_ROLE",
+    "DERIVED_SECURTY",
+    "DERIVED_USER",
+    "PSOPRALIAS",
+    "PSOPRALIASFIELD",
+    "PSOPRALIASTYPE",
+    "PSOPRALIAS_WRK",
+    "PSOPRDEFN",
+    "PSOPRDEFN_DVW",
+    "PSROLEDEFN",
+    "PSROLEUSER_VW",
+    "PSROLEXLATOPRVW",
+    "PSUSERATTR",
+    "PSUSEROTHER_VW",
+    "PSUSRPRFL_WRK",
+    "RUN_CNTLLDAP",
+    "SECOTHERWORK",
+    "USER_QUERY_WRK"
+  ],
+  "pages": [
+    {
+      "name": "USER_GENERAL",
+      "type": 0,
+      "type_label": "Standard",
+      "description": "User Maintenance - General",
+      "field_count": 28,
+      "dimensions": "776x423",
+      "scroll_levels": [
+        0
+      ],
+      "grids": 0,
+      "group_boxes": 6,
+      "sub_pages": [
+        "USERID"
+      ],
+      "layout": {
+        "grouped_fields": 13,
+        "ungrouped_fields": 8,
+        "secondary_pages": 0,
+        "tabs": 0
+      }
+    },
+    {
+      "name": "PSOPRALIAS",
+      "type": 0,
+      "type_label": "Standard",
+      "description": "ID Types and Values",
+      "field_count": 17,
+      "dimensions": "760x330",
+      "scroll_levels": [
+        0,
+        1,
+        2
+      ],
+      "grids": 1,
+      "group_boxes": 0,
+      "sub_pages": [
+        "USERID"
+      ],
+      "grid_details": [
+        {
+          "record": "PSOPRALIASFIELD",
+          "column_count": 7,
+          "columns": [
+            "FIELDNUM",
+            "RECNAME",
+            "ATTRNAME",
+            "FIELDNAME_DESCR",
+            "ATTRVALUE",
+            "DESCR",
+            "EDITTABLE"
+          ]
+        }
+      ],
+      "layout": {
+        "grouped_fields": 0,
+        "ungrouped_fields": 12,
+        "secondary_pages": 1,
+        "tabs": 2
+      }
+    },
+    {
+      "name": "USER_ROLES",
+      "type": 0,
+      "type_label": "Standard",
+      "description": "Roles for a User",
+      "field_count": 22,
+      "dimensions": "760x330",
+      "scroll_levels": [
+        0,
+        1
+      ],
+      "grids": 2,
+      "group_boxes": 2,
+      "sub_pages": [
+        "USERID"
+      ],
+      "grid_details": [
+        {
+          "record": "PSROLEUSER_VW",
+          "column_count": 5,
+          "columns": [
+            "ROLENAME",
+            "DESCR",
+            "DYNAMIC_SW",
+            "LABEL_TEXT_LBL",
+            "DEFINITION"
+          ]
+        },
+        {
+          "record": "RUN_CNTLLDAP",
+          "column_count": 4,
+          "columns": [
+            "PROCESS_INSTANCE",
+            "RUN_CNTL_ID",
+            "OPRID",
+            "LDAPMAPNAME"
+          ]
+        }
+      ],
+      "layout": {
+        "grouped_fields": 9,
+        "ungrouped_fields": 2,
+        "secondary_pages": 6,
+        "tabs": 0
+      }
+    },
+    {
+      "name": "USER_WORKFLOW",
+      "type": 0,
+      "type_label": "Standard",
+      "description": "User Maintenance - Workflow",
+      "field_count": 14,
+      "dimensions": "760x330",
+      "scroll_levels": [
+        0
+      ],
+      "grids": 0,
+      "group_boxes": 3,
+      "sub_pages": [
+        "USERID"
+      ],
+      "layout": {
+        "grouped_fields": 0,
+        "ungrouped_fields": 10,
+        "secondary_pages": 0,
+        "tabs": 0
+      }
+    },
+    {
+      "name": "USER_AUDIT",
+      "type": 0,
+      "type_label": "Standard",
+      "description": "User Maintenance - General",
+      "field_count": 4,
+      "dimensions": "760x330",
+      "scroll_levels": [
+        0
+      ],
+      "grids": 0,
+      "group_boxes": 0,
+      "sub_pages": [
+        "USERID"
+      ],
+      "layout": {
+        "grouped_fields": 0,
+        "ungrouped_fields": 3,
+        "secondary_pages": 0,
+        "tabs": 0
+      }
+    },
+    {
+      "name": "USER_OTHER",
+      "type": 0,
+      "type_label": "Standard",
+      "description": "User Other Security",
+      "field_count": 5,
+      "dimensions": "570x330",
+      "scroll_levels": [
+        0,
+        1
+      ],
+      "grids": 1,
+      "group_boxes": 0,
+      "sub_pages": [
+        "USERID"
+      ],
+      "grid_details": [
+        {
+          "record": "PSCLASSDEFN",
+          "column_count": 2,
+          "columns": [
+            "DESCR100",
+            "DESCR100"
+          ]
+        }
+      ],
+      "layout": {
+        "grouped_fields": 0,
+        "ungrouped_fields": 2,
+        "secondary_pages": 1,
+        "tabs": 0
+      }
+    },
+    {
+      "name": "USER_QUERY",
+      "type": 0,
+      "type_label": "Standard",
+      "description": "",
+      "field_count": 26,
+      "dimensions": "1206x517",
+      "scroll_levels": [
+        0
+      ],
+      "grids": 0,
+      "group_boxes": 0,
+      "sub_pages": [
+        "USERID"
+      ],
+      "layout": {
+        "grouped_fields": 0,
+        "ungrouped_fields": 25,
+        "secondary_pages": 0,
+        "tabs": 0
+      }
+    }
+  ],
+  "peoplecode_events": [
+    {
+      "attachment": "Page.USER_GENERAL.Activate",
+      "event": "Activate",
+      "risk": "MEDIUM",
+      "score": 12,
+      "source_lines": 25,
+      "findings_count": 5
+    },
+    {
+      "attachment": "Page.USER_ROLES.Activate",
+      "event": "Activate",
+      "risk": "MEDIUM",
+      "score": 12,
+      "source_lines": 13,
+      "findings_count": 6
+    },
+    {
+      "attachment": "Component.USERMAINT.GBL.PostBuild",
+      "event": "PostBuild",
+      "risk": "HIGH",
+      "score": 53,
+      "source_lines": 39,
+      "findings_count": 6
+    },
+    {
+      "attachment": "Component.USERMAINT.GBL.SavePostChange",
+      "event": "SavePostChange",
+      "risk": "HIGH",
+      "score": 48,
+      "source_lines": 130,
+      "findings_count": 7
+    },
+    {
+      "attachment": "Component.USERMAINT.GBL.SavePreChange",
+      "event": "SavePreChange",
+      "risk": "HIGH",
+      "score": 17,
+      "source_lines": 187,
+      "findings_count": 4
+    },
+    {
+      "attachment": "Component.USERMAINT.GBL.PSOPRDEFN.SaveEdit",
+      "event": "SaveEdit",
+      "risk": "HIGH",
+      "score": 69,
+      "source_lines": 202,
+      "findings_count": 7
+    },
+    {
+      "attachment": "Component.USERMAINT.GBL.PSROLEUSER_VW.RowInit",
+      "event": "RowInit",
+      "risk": "LOW",
+      "score": 5,
+      "source_lines": 6,
+      "findings_count": 1
+    },
+    {
+      "attachment": "Component.USERMAINT.GBL.PSOPRDEFN_DVW.OPRDEFNDESC.FieldDefault",
+      "event": "FieldDefault",
+      "risk": "NONE",
+      "score": 0,
+      "source_lines": 3,
+      "findings_count": 0
+    }
+  ]
+}
